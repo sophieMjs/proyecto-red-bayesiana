@@ -1,0 +1,42 @@
+# Tablas de probabilidad del ejemplo de clase
+# Para nodos sin padres se usa when: vacío.
+
+[NODE Rain]
+when:
+prob: none=0.7, light=0.2, heavy=0.1
+
+[NODE Maintenance]
+when: Rain=none
+prob: yes=0.4, no=0.6
+
+when: Rain=light
+prob: yes=0.2, no=0.8
+
+when: Rain=heavy
+prob: yes=0.1, no=0.9
+
+[NODE Train]
+when: Rain=none, Maintenance=yes
+prob: on_time=0.8, delayed=0.2
+
+when: Rain=none, Maintenance=no
+prob: on_time=0.9, delayed=0.1
+
+when: Rain=light, Maintenance=yes
+prob: on_time=0.6, delayed=0.4
+
+when: Rain=light, Maintenance=no
+prob: on_time=0.7, delayed=0.3
+
+when: Rain=heavy, Maintenance=yes
+prob: on_time=0.4, delayed=0.6
+
+when: Rain=heavy, Maintenance=no
+prob: on_time=0.5, delayed=0.5
+
+[NODE Appointment]
+when: Train=on_time
+prob: attend=0.9, miss=0.1
+
+when: Train=delayed
+prob: attend=0.6, miss=0.4

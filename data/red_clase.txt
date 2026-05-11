@@ -1,0 +1,18 @@
+# Archivo de estructura de la red bayesiana
+# Formato:
+# NombreNodo: valor1, valor2, valor3
+
+NODES
+Rain: none, light, heavy
+Maintenance: yes, no
+Train: on_time, delayed
+Appointment: attend, miss
+
+# Formato de aristas:
+# Padre -> Hijo
+
+EDGES
+Rain -> Maintenance
+Rain -> Train
+Maintenance -> Train
+Train -> Appointment
