@@ -1,0 +1,12 @@
+NODES
+Burglary: true, false
+Earthquake: true, false
+Alarm: true, false
+JohnCalls: true, false
+MaryCalls: true, false
+
+EDGES
+Burglary -> Alarm
+Earthquake -> Alarm
+Alarm -> JohnCalls
+Alarm -> MaryCalls

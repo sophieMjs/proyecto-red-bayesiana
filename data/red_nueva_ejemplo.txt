@@ -1,0 +1,12 @@
+# Ejemplo de red nueva para practicar la sustentación
+
+NODES
+Lluvia: si, no
+Accidente: si, no
+Trafico: alto, bajo
+LlegarTarde: si, no
+
+EDGES
+Lluvia -> Trafico
+Accidente -> Trafico
+Trafico -> LlegarTarde

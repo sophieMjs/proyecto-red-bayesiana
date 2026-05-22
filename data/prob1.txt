@@ -1,0 +1,29 @@
+[NODE Burglary]
+when: 
+prob: true=0.001, false=0.999
+
+[NODE Earthquake]
+when: 
+prob: true=0.002, false=0.998
+
+[NODE Alarm]
+when: Burglary=true, Earthquake=true
+prob: true=0.95, false=0.05
+when: Burglary=true, Earthquake=false
+prob: true=0.94, false=0.06
+when: Burglary=false, Earthquake=true
+prob: true=0.29, false=0.71
+when: Burglary=false, Earthquake=false
+prob: true=0.001, false=0.999
+
+[NODE JohnCalls]
+when: Alarm=true
+prob: true=0.90, false=0.10
+when: Alarm=false
+prob: true=0.05, false=0.95
+
+[NODE MaryCalls]
+when: Alarm=true
+prob: true=0.70, false=0.30
+when: Alarm=false
+prob: true=0.01, false=0.99

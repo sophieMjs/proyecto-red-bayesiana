@@ -1,0 +1,29 @@
+# Tablas de probabilidad de la red nueva
+
+[NODE Lluvia]
+when:
+prob: si=0.3, no=0.7
+
+[NODE Accidente]
+when:
+prob: si=0.1, no=0.9
+
+[NODE Trafico]
+when: Lluvia=si, Accidente=si
+prob: alto=0.9, bajo=0.1
+
+when: Lluvia=si, Accidente=no
+prob: alto=0.6, bajo=0.4
+
+when: Lluvia=no, Accidente=si
+prob: alto=0.7, bajo=0.3
+
+when: Lluvia=no, Accidente=no
+prob: alto=0.2, bajo=0.8
+
+[NODE LlegarTarde]
+when: Trafico=alto
+prob: si=0.85, no=0.15
+
+when: Trafico=bajo
+prob: si=0.2, no=0.8

@@ -1,0 +1,120 @@
+=== PRUEBA 1: EJEMPLO DE CLASE ===
+
+=== ESTRUCTURA DE LA RED BAYESIANA ===
+
+Nodo: Rain
+  Dominio: ['none', 'light', 'heavy']
+  Padres: Ninguno
+  Hijos: Maintenance, Train
+
+Nodo: Maintenance
+  Dominio: ['yes', 'no']
+  Padres: Rain
+  Hijos: Train
+
+Nodo: Train
+  Dominio: ['on_time', 'delayed']
+  Padres: Rain, Maintenance
+  Hijos: Appointment
+
+Nodo: Appointment
+  Dominio: ['attend', 'miss']
+  Padres: Train
+  Hijos: Ninguno
+
+=== TABLAS DE PROBABILIDAD ===
+
+Tabla de Rain:
+  Si {} -> {'none': 0.7, 'light': 0.2, 'heavy': 0.1}
+
+Tabla de Maintenance:
+  Si {'Rain': 'none'} -> {'yes': 0.4, 'no': 0.6}
+  Si {'Rain': 'light'} -> {'yes': 0.2, 'no': 0.8}
+  Si {'Rain': 'heavy'} -> {'yes': 0.1, 'no': 0.9}
+
+Tabla de Train:
+  Si {'Rain': 'none', 'Maintenance': 'yes'} -> {'on_time': 0.8, 'delayed': 0.2}
+  Si {'Rain': 'none', 'Maintenance': 'no'} -> {'on_time': 0.9, 'delayed': 0.1}
+  Si {'Rain': 'light', 'Maintenance': 'yes'} -> {'on_time': 0.6, 'delayed': 0.4}
+  Si {'Rain': 'light', 'Maintenance': 'no'} -> {'on_time': 0.7, 'delayed': 0.3}
+  Si {'Rain': 'heavy', 'Maintenance': 'yes'} -> {'on_time': 0.4, 'delayed': 0.6}
+  Si {'Rain': 'heavy', 'Maintenance': 'no'} -> {'on_time': 0.5, 'delayed': 0.5}
+
+Tabla de Appointment:
+  Si {'Train': 'on_time'} -> {'attend': 0.9, 'miss': 0.1}
+  Si {'Train': 'delayed'} -> {'attend': 0.6, 'miss': 0.4}
+
+=== RESULTADO FINAL ===
+P(Appointment | {'Rain': 'light', 'Maintenance': 'no'})
+Appointment = attend: 0.810000
+Appointment = miss: 0.190000
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/spreadsheet_warmup.py", line 720, in _warm_feature_flows
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/spreadsheet_warmup.py", line 704, in _warm_collaboration_flows
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/generated/interface/models.py", line 35986, in hydrate_crdt_from_proto
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/rpc/remote.py", line 747, in __call__
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/rpc/client.py", line 150, in call
+presentation_artifact_tool.rpc.client.RemoteError: hydrateCrdtFromProto requires an empty collaborative document.
+
+
+=== PRUEBA 2: RED NUEVA ===
+
+=== ESTRUCTURA DE LA RED BAYESIANA ===
+
+Nodo: Lluvia
+  Dominio: ['si', 'no']
+  Padres: Ninguno
+  Hijos: Trafico
+
+Nodo: Accidente
+  Dominio: ['si', 'no']
+  Padres: Ninguno
+  Hijos: Trafico
+
+Nodo: Trafico
+  Dominio: ['alto', 'bajo']
+  Padres: Lluvia, Accidente
+  Hijos: LlegarTarde
+
+Nodo: LlegarTarde
+  Dominio: ['si', 'no']
+  Padres: Trafico
+  Hijos: Ninguno
+
+=== TABLAS DE PROBABILIDAD ===
+
+Tabla de Lluvia:
+  Si {} -> {'si': 0.3, 'no': 0.7}
+
+Tabla de Accidente:
+  Si {} -> {'si': 0.1, 'no': 0.9}
+
+Tabla de Trafico:
+  Si {'Lluvia': 'si', 'Accidente': 'si'} -> {'alto': 0.9, 'bajo': 0.1}
+  Si {'Lluvia': 'si', 'Accidente': 'no'} -> {'alto': 0.6, 'bajo': 0.4}
+  Si {'Lluvia': 'no', 'Accidente': 'si'} -> {'alto': 0.7, 'bajo': 0.3}
+  Si {'Lluvia': 'no', 'Accidente': 'no'} -> {'alto': 0.2, 'bajo': 0.8}
+
+Tabla de LlegarTarde:
+  Si {'Trafico': 'alto'} -> {'si': 0.85, 'no': 0.15}
+  Si {'Trafico': 'bajo'} -> {'si': 0.2, 'no': 0.8}
+
+=== RESULTADO FINAL ===
+P(LlegarTarde | {'Lluvia': 'si'})
+LlegarTarde = si: 0.609500
+LlegarTarde = no: 0.390500
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/spreadsheet_warmup.py", line 720, in _warm_feature_flows
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/spreadsheet_warmup.py", line 704, in _warm_collaboration_flows
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/generated/interface/models.py", line 35986, in hydrate_crdt_from_proto
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/rpc/remote.py", line 747, in __call__
+  File "/tmp/tmp.vJDWZqkmKn/artifact_tool_v2-2.6.11/presentation_artifact_tool/rpc/client.py", line 150, in call
+presentation_artifact_tool.rpc.client.RemoteError: hydrateCrdtFromProto requires an empty collaborative document.
